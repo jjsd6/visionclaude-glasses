@@ -98,7 +98,7 @@ class RayBanManager: NSObject, ObservableObject, FrameSource {
 
         do {
             print("[RayBan] Starting registration with Meta AI...")
-            connectionStatus = .error("En attente de ton accord dans l'app Meta AI.")
+            connectionStatus = .error("Waiting for your approval in the Meta AI app.")
             try await Wearables.shared.startRegistration()
         } catch {
             print("[RayBan] Registration error: \(error)")
@@ -160,11 +160,11 @@ class RayBanManager: NSObject, ObservableObject, FrameSource {
     private func diagnosticText() -> String {
         let ids = Wearables.shared.devices
         if ids.isEmpty {
-            return "App approuvée, mais Meta ne transmet aucune paire de lunettes."
+            return "App approved, but Meta AI is not reporting any glasses."
         }
         let lines = ids.map { (id: DeviceIdentifier) -> String in
-            guard let d = Wearables.shared.deviceForIdentifier(id) else { return "Lunettes sans détails" }
-            return "\(d.nameOrId()) : liaison \(d.linkState), compatibilité \(d.compatibility()), port \(d.donState), branches \(d.hingeState)"
+            guard let d = Wearables.shared.deviceForIdentifier(id) else { return "Glasses (no details)" }
+            return "\(d.nameOrId()): link \(d.linkState), compatibility \(d.compatibility()), worn \(d.donState), arms \(d.hingeState)"
         }
         return lines.joined(separator: " | ")
     }
